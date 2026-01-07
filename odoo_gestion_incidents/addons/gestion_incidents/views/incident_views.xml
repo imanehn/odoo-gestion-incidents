@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Vue LISTE -->
+    <record id="view_incident_simple_tree" model="ir.ui.view">
+        <field name="name">incident.simple.tree</field>
+        <field name="model">incident.simple</field>
+        <field name="arch" type="xml">
+            <tree string="Incidents">
+                <field name="name"/>
+                <field name="date_incident"/>
+                <field name="state"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue FORMULAIRE -->
+    <record id="view_incident_simple_form" model="ir.ui.view">
+        <field name="name">incident.simple.form</field>
+        <field name="model">incident.simple</field>
+        <field name="arch" type="xml">
+            <form string="Incident">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_incident"/>
+                        <field name="state"/>
+                        <field name="user_id"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+        <!-- ACTION -->
+    <record id="action_incident_simple" model="ir.actions.act_window">
+        <field name="name">Incidents</field>
+        <field name="res_model">incident.simple</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENU PRINCIPAL -->
+    <menuitem id="menu_incident_root"
+              name="Gestion des incidents"
+              sequence="10"/>
+
+    <!-- SOUS-MENU -->
+    <menuitem id="menu_incident_simple"
+              name="Incidents simples"
+              parent="menu_incident_root"
+              action="action_incident_simple"
+              sequence="10"/>
+
+</odoo>
